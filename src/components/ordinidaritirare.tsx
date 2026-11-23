@@ -1,21 +1,35 @@
+import { useState } from "react"
 import { FormatPrice } from "../utils/formatPrice"
 import type { Ordine } from "./order"
+import { cn } from "../utils/cn"
+import { MorphIcon } from "morphicons/react"
+import { Loader2, Package } from "lucide"
 
 type OrdiniDaRitirareProps = {
     ordiniDaRitirare: OrdineConfermato[],
-    ordineGetName: (id:number) => string,
-    onClickRitira: (ordineName: string) => void,
+    ordineGetName: (id:string) => string,
+    onClickRitira: (ordineId: string) => Promise<void>,
 }
 
 export type OrdineConfermato = {
-  name: string,
-  classe: string,
-  ritiro: "ricreazione" | "pranzo",
-  prodotti: Ordine[],
-  totale: number,
+    id: string,
+    name: string,
+    classe: string,
+    ritiro: "ricreazione" | "pranzo",
+    prodotti: Ordine[],
+    totale: number,
 }
 
 const OrdiniDaRitirare = ({ordiniDaRitirare,ordineGetName,onClickRitira}: OrdiniDaRitirareProps) => {
+
+    const [isWithdrawing,setIsWithdrawing] = useState<boolean>(false)
+
+    async function onRitira(ordineId: string) {
+        setIsWithdrawing(true);
+        await onClickRitira(ordineId);
+        setIsWithdrawing(false)
+    }
+
   return (
 
         <div className="border-t-2 flex flex-col w-full p-2 gap-2">
@@ -49,9 +63,18 @@ const OrdiniDaRitirare = ({ordiniDaRitirare,ordineGetName,onClickRitira}: Ordini
                         </div>
                         )}
                         <button 
-                        className="px-4 py-2 bg-blue-500 rounded-lg text-white hover:cursor-pointer hover:opacity-80"
-                        onClick={() =>onClickRitira(ordineRitirabile.name)}
+                        className={cn("flex justify-center gap-2 items-center px-4 py-2 bg-blue-500 rounded-lg text-white hover:cursor-pointer hover:opacity-80",
+                            {
+                                "hover:opacity-60 opacity-60 cursor-not-allowed" : isWithdrawing
+                            }
+                        )}
+                        disabled = {isWithdrawing}
+                        onClick={() =>onRitira(ordineRitirabile.id)}
                         >
+                            <MorphIcon
+                            className= {isWithdrawing? "animate-spin" : ""}
+                            icon={isWithdrawing? Loader2: Package}
+                            />
                         RITIRATO
                         </button>
                     </div>

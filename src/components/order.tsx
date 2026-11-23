@@ -3,19 +3,19 @@ import Checkoutform from "./checkoutform"
 import type { OrdineConfermato } from "../App"
 
 export type Ordine = {
-  productId: number,
+  productId: string,
   quantity: number,
 }
 
 type OrderProps = {
     carrello: Ordine[],
-    addCarrello: (id:number) => void,
-    subCarrello: (id:number) => void,
+    addCarrello: (id:string) => void,
+    subCarrello: (id:string) => void,
     costSum: (carrello: Ordine[]) => number,
-    getName: (id:number) => string,
-    getPrice: (id:number) => number,
+    getName: (id:string) => string,
+    getPrice: (id:string) => number,
     svuotaCarrello: () => void
-    confermaOrdine: (ordineConfermato: OrdineConfermato) => void
+    confermaOrdine: (ordineConfermato: Omit<OrdineConfermato, "id">) => Promise<void>
     quantitaOrdiniARicreazione: () => number
 }
 

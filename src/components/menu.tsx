@@ -3,8 +3,8 @@ import { ProductRow } from "./productrow"
 
 type MenuProps = {
     menu: Product[],
-    addCarrello: (id: number) => void,
-    disabledAdd: (id: number) => boolean,
+    addCarrello: (id: string) => void,
+    disabledAdd: (id: string) => boolean,
 }
 
 

@@ -1,0 +1,117 @@
+{
+  "menu": [
+    {
+      "id": "1",
+      "name": "ciambellone",
+      "price": 9.99,
+      "category": "dolci"
+    },
+    {
+      "id": "2",
+      "name": "hotdog",
+      "price": 4.99,
+      "category": "panini"
+    },
+    {
+      "id": "3",
+      "name": "coca cola",
+      "price": 2,
+      "category": "bevande"
+    },
+    {
+      "id": "4",
+      "name": "bigne",
+      "price": 1.5,
+      "category": "dolci"
+    },
+    {
+      "id": "5",
+      "name": "piadina",
+      "price": 6.99,
+      "category": "panini"
+    },
+    {
+      "id": "6",
+      "name": "ciambella",
+      "price": 4.99,
+      "category": "dolci"
+    },
+    {
+      "id": "7",
+      "name": "te alla pesca",
+      "price": 2.49,
+      "category": "bevande"
+    }
+  ],
+  "ordiniDaRitirare": [
+    {
+      "name": "wdw",
+      "classe": "4B",
+      "ritiro": "pranzo",
+      "prodotti": [
+        {
+          "productId": "1",
+          "quantity": 1
+        },
+        {
+          "productId": "4",
+          "quantity": 1
+        }
+      ],
+      "totale": 10.341000000000001,
+      "id": "8EoxzKru3Ik"
+    },
+    {
+      "name": "dw",
+      "classe": "4B",
+      "ritiro": "pranzo",
+      "prodotti": [
+        {
+          "productId": "4",
+          "quantity": 1
+        },
+        {
+          "productId": "1",
+          "quantity": 1
+        }
+      ],
+      "totale": 10.341000000000001,
+      "id": "4N_AACPIPgU"
+    },
+    {
+      "name": "dw",
+      "classe": "4B",
+      "ritiro": "pranzo",
+      "prodotti": [
+        {
+          "productId": "4",
+          "quantity": 1
+        },
+        {
+          "productId": "1",
+          "quantity": 1
+        }
+      ],
+      "totale": 10.341000000000001,
+      "id": "L0Czu-rK1LI"
+    },
+    {
+      "name": "dw",
+      "classe": "4B",
+      "ritiro": "pranzo",
+      "prodotti": [
+        {
+          "productId": "4",
+          "quantity": 1
+        },
+        {
+          "productId": "1",
+          "quantity": 1
+        }
+      ],
+      "totale": 10.341000000000001,
+      "id": "b05v0nP5g0E"
+    }
+  ],
+  "$schema": "./node_modules/json-server/schema.json"
+}

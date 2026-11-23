@@ -4,16 +4,19 @@ import { type Ordine } from "./order"
 import { cn } from "../utils/cn"
 import ErrorMessage from "./errormessage"
 import { type OrdineConfermato } from "../App"
+import { MorphIcon } from "morphicons/react"
+import { Loader2, Plus } from "lucide"
 
 export type Checkout = {
     carrello: Ordine[]
     costSum: (carrello: Ordine[]) => number,
     svuotaCarrello: () => void,
-    confermaOrdine: (ordineConfermato: OrdineConfermato) => void
+    confermaOrdine: (ordineConfermato: Omit<OrdineConfermato, "id">) => Promise<void>
     quantitaOrdiniARicreazione: () => number
 }
 
 type OrderData = {
+  isSubmitting: boolean,
     values: {
         name: string,
         classe: string, 
@@ -41,6 +44,7 @@ const Checkoutform = ({carrello,costSum,svuotaCarrello,confermaOrdine,quantitaOr
 
 
     const defaultOrderState: OrderData = {
+        isSubmitting: false,
         values: {
             name: "",
             classe: "",
@@ -63,7 +67,7 @@ const Checkoutform = ({carrello,costSum,svuotaCarrello,confermaOrdine,quantitaOr
 
   const [orderData,setOrderData]= useState<OrderData>(defaultOrderState)
 
-  function confirmOrder(e:React.SubmitEvent<HTMLFormElement>){
+  async function confirmOrder(e:React.SubmitEvent<HTMLFormElement>){
 
       e.preventDefault();
       let hasErrors = false;
@@ -138,7 +142,8 @@ const Checkoutform = ({carrello,costSum,svuotaCarrello,confermaOrdine,quantitaOr
 
       console.log(orderData)
 
-      confermaOrdine({
+      setOrderData({...orderData,isSubmitting:true})
+      await confermaOrdine({
         name: orderData.values.name,
         classe: orderData.values.classe,
         ritiro: orderData.values.ritiro,
@@ -148,6 +153,7 @@ const Checkoutform = ({carrello,costSum,svuotaCarrello,confermaOrdine,quantitaOr
       
       setOrderData(defaultOrderState)
       svuotaCarrello()
+      setOrderData({...orderData,isSubmitting:false})
 
   }
 
@@ -332,13 +338,19 @@ const Checkoutform = ({carrello,costSum,svuotaCarrello,confermaOrdine,quantitaOr
 
 
       <button 
-      className={cn("bg-blue-400 rounded-lg py-2 px-4 text-2xl font-bold text-white hover:opacity-80 hover:cursor-pointer",
+      className={cn("bg-blue-400 flex justify-center items-center gap-2 rounded-lg py-2 px-4 text-2xl font-bold text-white hover:opacity-80 hover:cursor-pointer",
         {
-          "hover:opacity-100 hover:cursor-default bg-red-500": !carrello || carrello.length === 0
+          "hover:opacity-60 opacity-60 hover:cursor-default bg-red-500": !carrello || carrello.length === 0 || orderData.isSubmitting
         }
       )}
-      disabled = {!carrello || carrello.length === 0}
-      >CONFERMA</button>
+      disabled = {!carrello || carrello.length === 0 || orderData.isSubmitting}
+      >
+        <MorphIcon
+          className={orderData.isSubmitting?"animate-spin": ""}
+          icon={orderData.isSubmitting? Loader2: Plus}
+        />
+        CONFERMA
+      </button>
 
 
 
