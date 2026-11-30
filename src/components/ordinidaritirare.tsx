@@ -32,7 +32,7 @@ const OrdiniDaRitirare = ({ordiniDaRitirare,ordineGetName,onClickRitira}: Ordini
 
   return (
 
-        <div className="border-t-2 flex flex-col w-full p-2 gap-2">
+        <div className="flex flex-col w-full p-2 gap-2">
             <p
             className="font-bold text-2xl"
             >ORDINI DA RITIRARE</p>

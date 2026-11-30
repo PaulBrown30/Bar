@@ -15,7 +15,6 @@ const Menu = ({menu,addCarrello,disabledAdd} : MenuProps) => {
 
   return (
     <div>
-    <p className="mb-2 font-bold text-3xl">PRODOTTI</p>
     {categorie.map(categoria => 
         <div key={categoria} className="flex flex-col gap-2 justify-center align-middle p-4">
         <p className="font-bold text-2xl capitalize">{categoria}</p>

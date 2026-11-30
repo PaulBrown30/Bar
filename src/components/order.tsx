@@ -1,6 +1,6 @@
 import { OrdineRow } from "./ordinerow"
 import Checkoutform from "./checkoutform"
-import type { OrdineConfermato } from "../App"
+import type { OrdineConfermato } from "../pages/App"
 
 export type Ordine = {
   productId: string,
@@ -30,7 +30,7 @@ const Order = ({carrello,addCarrello,subCarrello,costSum,getName,getPrice,svuota
 
                 {/*Riepilogo prodotti*/}
                 <p className="font-bold text-xl">Ordine Totale</p>
-                {carrello.map(ordine => <OrdineRow
+                {carrello.length? carrello.map(ordine => <OrdineRow
                 key={ordine.productId}
                 name = {getName(ordine.productId)}
                 quantity = {ordine.quantity}
@@ -38,7 +38,7 @@ const Order = ({carrello,addCarrello,subCarrello,costSum,getName,getPrice,svuota
                 onClickAdd = {() => {addCarrello(ordine.productId)}}
                 onClickSub = {() => {subCarrello(ordine.productId)}}
                 disabledAdd = {ordine.quantity >= 5}
-                />)}
+                />): ""}
         
                 {/*Form  */}
                  <Checkoutform

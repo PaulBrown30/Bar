@@ -3,7 +3,7 @@ import { FormatPrice } from "../utils/formatPrice"
 import { type Ordine } from "./order"
 import { cn } from "../utils/cn"
 import ErrorMessage from "./errormessage"
-import { type OrdineConfermato } from "../App"
+import { type OrdineConfermato } from "../pages/App"
 import { MorphIcon } from "morphicons/react"
 import { Loader2, Plus } from "lucide"
 

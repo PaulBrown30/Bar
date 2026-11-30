@@ -45,72 +45,33 @@
   ],
   "ordiniDaRitirare": [
     {
-      "name": "wdw",
+      "name": "Paolo",
       "classe": "4B",
-      "ritiro": "pranzo",
+      "ritiro": "ricreazione",
       "prodotti": [
         {
           "productId": "1",
-          "quantity": 1
+          "quantity": 5
         },
         {
           "productId": "4",
-          "quantity": 1
-        }
-      ],
-      "totale": 10.341000000000001,
-      "id": "8EoxzKru3Ik"
-    },
-    {
-      "name": "dw",
-      "classe": "4B",
-      "ritiro": "pranzo",
-      "prodotti": [
-        {
-          "productId": "4",
-          "quantity": 1
+          "quantity": 5
         },
         {
-          "productId": "1",
-          "quantity": 1
-        }
-      ],
-      "totale": 10.341000000000001,
-      "id": "4N_AACPIPgU"
-    },
-    {
-      "name": "dw",
-      "classe": "4B",
-      "ritiro": "pranzo",
-      "prodotti": [
-        {
-          "productId": "4",
-          "quantity": 1
+          "productId": "6",
+          "quantity": 5
         },
         {
-          "productId": "1",
-          "quantity": 1
-        }
-      ],
-      "totale": 10.341000000000001,
-      "id": "L0Czu-rK1LI"
-    },
-    {
-      "name": "dw",
-      "classe": "4B",
-      "ritiro": "pranzo",
-      "prodotti": [
-        {
-          "productId": "4",
-          "quantity": 1
+          "productId": "3",
+          "quantity": 2
         },
         {
-          "productId": "1",
+          "productId": "7",
           "quantity": 1
         }
       ],
-      "totale": 10.341000000000001,
-      "id": "b05v0nP5g0E"
+      "totale": 80.001,
+      "id": "gi0DAyp-5eQ"
     }
   ],
   "$schema": "./node_modules/json-server/schema.json"
